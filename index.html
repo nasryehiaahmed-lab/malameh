@@ -1331,7 +1331,7 @@ function homeView() {
   const doneN = todayDone(), tot = ROUTINE.length, pct = doneN / tot;
   const routineMin = Math.ceil(ROUTINE.reduce((a, id) => a + byId(id).seconds, 0) / 60);
   const tip = TIPS[new Date().getDate() % TIPS.length];
-  const areaCards = ["sym", "jaw", "eye", "base"].map(k => {
+  const areaCards = ["sym", "jaw", "eye", "voice", "base"].map(k => {
     const n = EX.filter(e => e.area === k).length;
     const first = EX.find(e => e.area === k);
     return `<div class="area-card" data-go="area" data-area="${k}">
@@ -1440,7 +1440,7 @@ function progressView() {
   const areaMin = {};
   S.sessions.forEach(s => { areaMin[s.area] = (areaMin[s.area] || 0) + (s.sec || 0); });
   const maxArea = Math.max(1, ...Object.values(areaMin));
-  const areaBars = ["sym", "jaw", "eye", "base"].map(k => {
+  const areaBars = ["sym", "jaw", "eye", "voice", "base"].map(k => {
     const v = Math.round((areaMin[k] || 0) / 60);
     return `<div class="ab"><div class="ab-top"><b>${AREAS[k].name}</b><span>${v} دقيقة</span></div>
       <div class="ab-track"><div class="ab-fill" style="width:${((areaMin[k] || 0) / maxArea) * 100}%"></div></div></div>`;
