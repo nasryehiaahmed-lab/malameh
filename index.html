@@ -500,6 +500,10 @@ ul.mist li::before{content:"";position:absolute;right:2px;top:14px;width:6px;hei
 .mv-brow{animation:mvBrow var(--dur,2.0s) ease-in-out infinite}
 @keyframes mvArrow{0%,100%{opacity:.45}50%{opacity:1}}
 .mv-arrow{animation:mvArrow 1.6s ease-in-out infinite}
+.vv-bar{transform-box:fill-box;transform-origin:center;animation:vvP var(--d,1.6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes vvP{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.vv-mic{animation:vvMic 3.2s ease-in-out infinite}
+@keyframes vvMic{0%,100%{opacity:.8}50%{opacity:1}}
 .mv-fade{animation:mvFade var(--dur,2.4s) ease-in-out infinite}
 @keyframes mvFade{0%,100%{opacity:0}50%{opacity:1}}
 .face-svg image{image-rendering:auto}
@@ -577,7 +581,8 @@ const AREAS = {
   base: { name: "إحماء وتحرير", short: "إحماء", desc: "تهدية العضلات وتصريف الانتفاخ قبل أي تمرين" },
   sym:  { name: "تناسق الوش",  short: "تناسق", desc: "حركات لعضلات النصين — تمرين وإحساس بالعضلة" },
   jaw:  { name: "الجو لاين",   short: "جو لاين", desc: "حركة الفك والرقبة ووضعية الراس" },
-  eye:  { name: "منطقة العين", short: "العين", desc: "حركة الجفن والصدغ ومنطقة تحت العين" }
+  eye:  { name: "منطقة العين", short: "العين", desc: "حركة الجفن والصدغ ومنطقة تحت العين" },
+  voice:{ name: "الصوت", short: "الصوت", desc: "تنفّس ورنين وتحكم في النغمة — للكلام مش لتغيير الصوت" }
 };
 
 /* ================= Exercises =================
@@ -921,8 +926,118 @@ const EX = [
   mistakes: ["الضغط بقوة على عضم الجبهة", "الاحتكاك بالجلد من غير ترطيب"],
   note: "",
   art: { eye: "closed", mouth: "rest", hands: [{ t: "fingers", x: 120, y: 104, rot: 0 }], arrows: [{ x1: 120, y1: 106, x2: 120, y2: 88, curve: 0 }], zones: ["brow", "forehead"] }
+},
+
+/* ---------- الصوت ---------- */
+{
+  id: "v-breath", area: "voice",
+  name: "تنفّس الحجاب الحاجز", en: "Diaphragmatic breathing",
+  goal: "تنفّس من البطن بدل الصدر — الأساس اللي أي نغمة واطية بتقف عليه.",
+  seconds: 60, reps: "٦ دورات × ١٠ ثواني", level: "سهل",
+  steps: [
+    "اقعد أو اقف عدل، وحط إيدك على بطنك تحت الضلوع.",
+    "شهيق من الأنف ٤ ثواني — البطن بتطلع، والكتفين ثابتين.",
+    "زفير هادي من البق ٦ ثواني — البطن بترجع لورا.",
+    "كرر ٦ دورات. لو دوخت، ارجع لتنفسك العادي وخد بريك."
+  ],
+  mistakes: ["التنفس بالصدر ورفع الكتفين", "شهيق سريع بالقوة"],
+  note: "من غير تنفس تحت، مفيش نغمة واطية مستقرة — ابدأ بالتمرين ده دايمًا.",
+  art: { vkind: "breath" }
+},
+{
+  id: "v-hum", area: "voice",
+  name: "همهمة منخفضة", en: "Low humming",
+  goal: "إحساس بالاهتزاز في الصدر — تهيئة صوتية وإرخاء للحبال.",
+  seconds: 45, reps: "٣ مرات × ١٥ ثانية", level: "سهل",
+  steps: [
+    "خد شهيق من الأنف.",
+    "همهم «ممم» بنغمة واطية مريحة، من غير ما تضغط.",
+    "حاول تحس الاهتزاز في الصدر مش في الزور.",
+    "سبها ١٥ ثانية، خد راحة، وكرر ٣ مرات."
+  ],
+  mistakes: ["ضغط الزور عشان النغمة تبقى أوطى", "همهمة عالية أو مزعجة", "حبس النفس"],
+  note: "",
+  art: { vkind: "hum" }
+},
+{
+  id: "v-chest", area: "voice",
+  name: "رنين الصدر", en: "Chest resonance",
+  goal: "توصيل الصوت للصدر — صوت أدفأ وأقل إجهاد للزور.",
+  seconds: 45, reps: "٣ مرات × ١٠ ثواني", level: "سهل",
+  steps: [
+    "حط إيدك على صدرك.",
+    "ابدأ بـ«ممم» وبعدين حوّلها لـ«ننن» على نفس النغمة.",
+    "حس بالرعشة تحت إيدك — دي الرنين.",
+    "بدّل بين «ممم» و«ننن» ١٠ ثواني، وكرر ٣ مرات."
+  ],
+  mistakes: ["الضغط عشان الصوت يبقى أعلى", "شد الفك أو اللسان"],
+  note: "",
+  art: { vkind: "chest" }
+},
+{
+  id: "v-glide", area: "voice",
+  name: "انزلاق النغمة", en: "Pitch glide",
+  goal: "تحكم في النغمة — تنزيل الصوت بسلاسة من غير كسر.",
+  seconds: 50, reps: "٥ مرات", level: "متوسط",
+  steps: [
+    "خد شهيق هادي.",
+    "قول «آآآ» من نغمة عالية مريحة وانزل ببطء لنغمة واطية.",
+    "خليها نغمة واحدة متصلة من غير ما تقطع.",
+    "كرر ٥ مرات. لو الزور شد، ارتاح وابدأ من نغمة أعلى."
+  ],
+  mistakes: ["الضغط في آخر النزلة", "حبس النفس أثناء النزول"],
+  note: "النغمة الواطية اللي بتوصلها بسهولة هي مداك الحقيقي — متجبرش نفسك على أوطى منها.",
+  art: { vkind: "glide" }
+},
+{
+  id: "v-speak", area: "voice",
+  name: "الكلام على نغمة أهدى", en: "Lower speaking pitch",
+  goal: "تطبيق النغمة الواطية على كلام حقيقي — تحكم مش تغيير للصوت.",
+  seconds: 60, reps: "٣ جمل", level: "متوسط",
+  steps: [
+    "خد شهيق من البطن.",
+    "قول جملة قصيرة (مثال: «أنا جاهز نبدأ») بنغمة أهدى من المعتاد.",
+    "خلي الصوت يطلع على الزفير، من غير شد في الزور.",
+    "كرر ٣ جمل مختلفة. لو حسيت ببحة، ارتاح."
+  ],
+  mistakes: ["النزول بنغمة مش مريحة خالص", "الكلام على نفس مفيش فيه هواء"],
+  note: "",
+  art: { vkind: "speak" }
+},
+{
+  id: "v-release", area: "voice",
+  name: "إرخاء الفك واللسان", en: "Jaw & tongue release",
+  goal: "فك مرتخي ولسان ساكن — الصوت بيطلع أسهل لما مفيش شد.",
+  seconds: 40, reps: "٢٠ ثانية × ٢", level: "سهل",
+  steps: [
+    "سيب الفك مرتخي، والأسنان مش متلامسة.",
+    "حط لسانك ساكن في أرضية الفم ورا الأسنان السفلية.",
+    "تنفّس من الأنف ٢٠ ثانية، وانت حاسس بالفك بينفتح لوحده.",
+    "كرر مرة تانية."
+  ],
+  mistakes: ["شد الفك أو ضغط الأسنان", "رفع اللسان ناحية سقف الحلق"],
+  note: "",
+  art: { vkind: "release" }
+},
+{
+  id: "v-pause", area: "voice",
+  name: "الوقفة والتنفّس قبل الكلام", en: "Breathe before you speak",
+  goal: "تبدأ الكلام بهواء كفاية — أوضح وأقل إجهاد.",
+  seconds: 45, reps: "٤ مرات", level: "سهل",
+  steps: [
+    "خد شهيق هادي من الأنف قبل ما تبدأ.",
+    "ابدأ الكلام على الزفير، مش وانت حابس نفسك.",
+    "في آخر الجملة، وقّف لحظة وخد شهيق تاني.",
+    "كرر ٤ مرات على جمل قصيرة."
+  ],
+  mistakes: ["الكلام لحد آخر الهواء", "شهيق سريع في نص الجملة"],
+  note: "",
+  art: { vkind: "pause" }
 }
 ];
+
+/* ================= Voice honesty note ================= */
+const VOICE_NOTE = "التمارين دي بتحسّن التحكم في النغمة والرنين والتنفّس — مش بتغيّر الحبال الصوتية ولا بتعمّق الصوت بشكل دائم، والنتيجة بتختلف من شخص للتاني. لو حسّيت بألم في الزور أو بحة مستمرة أكتر من أسبوعين، وقّف وروح لدكتور أنف وأذن.";
 
 /* ================= Routine ================= */
 const ROUTINE = ["warm-hands", "lymph", "masseter-release", "chin-tuck", "jawline-scoop", "air-kisses", "eyelid-lift", "temple-lift", "cheek-puffer", "mirror-smile", "palm-warm-eye"];
@@ -992,6 +1107,8 @@ const MOTION_BY_ID = {
 function artFor(e, strip) {
   const a = Object.assign({}, e.art);
   if (strip) { a.zones = []; a.hands = []; a.arrows = []; }
+  a.voice = e.area === "voice";
+  a.vkind = (e.art && e.art.vkind) || null;
   a.mv = MOTIONS[MOTION_BY_ID[e.id] || ""] || null;
   a.mvOn = !strip;
   return a;
@@ -1042,8 +1159,43 @@ const FACE_STATE = {
   smile: "head_smile", wideSmile: "head_smile"
 };
 
+function voiceSVG(art) {
+  const VV = {
+    breath:  { h: [14, 22, 30, 22, 14, 18, 12], d: 4.0 },
+    hum:     { h: [18, 30, 44, 30, 18, 24, 14], d: 1.3 },
+    chest:   { h: [22, 36, 50, 36, 22, 30, 16], d: 1.7 },
+    glide:   { h: [46, 38, 30, 22, 16, 12, 8], d: 2.2 },
+    speak:   { h: [14, 34, 22, 42, 18, 28, 12], d: 0.9 },
+    release: { h: [10, 14, 18, 14, 10, 12, 8], d: 3.2 },
+    pause:   { h: [16, 16, 16, 16, 16, 16, 16], d: 2.4 }
+  };
+  const k = (art && art.vkind) || "breath";
+  const cfg = VV[k] || VV.breath;
+  const bars = cfg.h.map((h, i) => {
+    const x = 84 + i * 12;
+    const dl = (i * 0.11).toFixed(2);
+    return `<rect class="vv-bar" x="${x}" y="${170 - h / 2}" width="9" height="${h}" rx="4.5" fill="var(--accent)" opacity="${(0.5 + i * 0.07).toFixed(2)}" style="--d:${cfg.d}s;--dl:${dl}s"/>`;
+  }).join("");
+  const glide = k === "glide"
+    ? `<path d="M172,100 Q152,152 98,204" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+       <path d="M98,204 l14,-3 l-4,13 z" fill="var(--accent)" opacity=".8"/>` : "";
+  const A = "var(--accent)";
+  return `<svg viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg" role="img" class="face-svg">
+  <g class="vv-mic">
+    <rect x="104" y="34" width="32" height="52" rx="16" fill="${A}" opacity=".16"/>
+    <rect x="104" y="34" width="32" height="52" rx="16" fill="none" stroke="${A}" stroke-width="2.2" opacity=".85"/>
+    <path d="M96,74 q0,22 24,22 q24,0 24,-22" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+    <path d="M120,96 v12" stroke="${A}" stroke-width="2.2" opacity=".8"/>
+    <path d="M108,110 h24" stroke="${A}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+  </g>
+  ${glide}
+  ${bars}
+</svg>`;
+}
+
 function faceSVG(art) {
   art = art || {};
+  if (art.voice) return voiceSVG(art);
   const mv = art.mvOn ? (art.mv || null) : null;
   const tilt = art.tilt || 0;
   const zones = (art.zones || []).map(z => (ZONES[z] || []).map(c => zone(...c)).join("")).join("");
@@ -1233,6 +1385,7 @@ function areaView() {
     <div class="card hero">
       <h2 style="margin-bottom:2px">${AREAS[k].name}</h2>
       <p style="margin:0;color:var(--muted);font-size:12.5px;font-weight:600">${AREAS[k].desc}</p>
+      ${k === "voice" ? `<p style="margin:10px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted);opacity:.9">${VOICE_NOTE}</p>` : ""}
       <div class="meta"><span class="chip">${list.length} تمرين</span><span class="chip">${Math.round(list.reduce((a, e) => a + e.seconds, 0) / 60)} دقايق</span></div>
       <div style="margin-top:12px"><button class="btn" data-act="start-area" data-area="${k}">${I.play}<span>شغّل المنطقة كلها</span></button></div>
     </div>
@@ -1254,7 +1407,7 @@ function exRow(e, isDone) {
 
 function listView() {
   const done = S.done[TODAY()] || {};
-  const keys = ["all", "sym", "jaw", "eye", "base"];
+  const keys = ["all", "sym", "jaw", "eye", "voice", "base"];
   const list = filter === "all" ? EX : EX.filter(e => e.area === filter);
   return `<div class="view">
     <div class="filters">${keys.map(k => `<button class="${filter === k ? "on" : ""}" data-filter="${k}">${k === "all" ? "الكل" : AREAS[k].name}</button>`).join("")}</div>
