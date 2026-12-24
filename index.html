@@ -1398,6 +1398,7 @@ function startPlayer(ids, area) {
   const { q } = buildQueue(ids, area);
   P = { q, i: 0, area, remain: byId(q[0].id).seconds, running: true, last: Date.now(), completed: [], worked: 0, paused: false };
   document.body.insertAdjacentHTML("beforeend", `<div class="player" id="player"></div>`);
+  try { if (window.Native && Native.setImmersive) Native.setImmersive(true); } catch (e) {}
   paintPlayer();
   clearInterval(TICK);
   TICK = setInterval(tick, 200);
@@ -1557,6 +1558,7 @@ function closePlayer() {
   const el = $("#player");
   if (el) el.remove();
   clearInterval(TICK); TICK = null; P = null;
+  try { if (window.Native && Native.setImmersive) Native.setImmersive(false); } catch (e) {}
   render();
 }
 
@@ -1587,11 +1589,12 @@ function beep() {
 function applyTheme() {
   document.body.dataset.theme = S.theme;
   document.body.dataset.mode = S.mode;
+  const t = THEMES.find(x => x[0] === S.theme);
+  let bg = (getComputedStyle(document.body).getPropertyValue("--bg") || "").trim();
+  if (!bg && t) bg = t[2];
   const m = document.querySelector('meta[name="theme-color"]');
-  if (m) {
-    const t = THEMES.find(x => x[0] === S.theme);
-    if (t) m.setAttribute("content", t[2]);
-  }
+  if (m && bg) m.setAttribute("content", bg);
+  try { if (window.Native && Native.setBars) Native.setBars(bg || "#12100f", S.mode === "light"); } catch (e) {}
 }
 
 function render() {
