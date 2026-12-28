@@ -1526,7 +1526,7 @@ function lockView() {
       <div id="pwErr" style="color:#ff8a7a;font-size:12.5px;font-weight:700;margin-bottom:8px;display:none"></div>
       <button class="btn primary" style="width:100%" data-lock-go="1"><span>${first ? "احفظ وافتح" : "افتح"}</span></button>
     </div>
-    <div class="note" style="margin-top:14px">${I.warn}<div>كلمة السر محفوظة على الجهاز مش في الكود. لو نسيتها، فيه «إعادة ضبط القفل» في الإعدادات.</div></div>
+    <div style="margin-top:14px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.7;text-align:center">كلمة السر محفوظة على الجهاز. لو نسيتها، فيه «إعادة ضبط القفل» في الإعدادات.</div>
     <div class="spacer"></div>
   </div>`;
 }
@@ -1547,14 +1547,11 @@ function privateView() {
       <div style="margin-top:12px"><button class="btn" data-lock-off="1"><span>اقفل السكشن</span></button></div>
     </div>
 
-    <div class="note">${I.warn}<div>${PRIV_SAFETY}</div></div>
-    <div class="card flat tip" style="margin-top:10px"><div class="tb">${PRIV_HONESTY}</div></div>
 
     <div class="sec-head"><h3>عضلة الحوض (كيجل)</h3><span>الأساس</span></div>
     ${PRIV.filter(e => e.id.indexOf("kegel") > -1).map(row).join("")}
 
     <div class="sec-head"><h3>الشد اليدوي اللطيف</h3><span>مرة في اليوم بالكتير</span></div>
-    <div class="note" style="margin-bottom:10px">${I.warn}<div>${PRIV_STRETCH_NOTE}</div></div>
     ${PRIV.filter(e => e.id.indexOf("stretch") > -1 || e.id.indexOf("milking") > -1).map(row).join("")}
     <div class="spacer"></div>
   </div>`;
@@ -1817,8 +1814,6 @@ function homeView() {
       <div class="tb">${tip}</div>
     </div>
 
-    <div class="sec-head"><h3>قبل ما تبدأ</h3><span>سلامة</span></div>
-    <div class="note">${I.warn}<div>${SAFETY}</div></div>
     <div class="spacer"></div>
   </div>`;
 }
@@ -1831,7 +1826,6 @@ function areaView() {
     <div class="card hero">
       <h2 style="margin-bottom:2px">${AREAS[k].name}</h2>
       <p style="margin:0;color:var(--muted);font-size:12.5px;font-weight:600">${AREAS[k].desc}</p>
-      ${k === "voice" ? `<p style="margin:10px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted);opacity:.9">${VOICE_NOTE}</p>` : ""}
       <div class="meta"><span class="chip">${list.length} تمرين</span><span class="chip">${Math.round(list.reduce((a, e) => a + e.seconds, 0) / 60)} دقايق</span></div>
       <div style="margin-top:12px"><button class="btn" data-act="start-area" data-area="${k}">${I.play}<span>شغّل المنطقة كلها</span></button></div>
     </div>
@@ -1948,15 +1942,7 @@ function settingsView() {
         <span class="sw" style="background:linear-gradient(135deg,${c},${a2})"></span>${ar}</button>`).join("")}</div>
     </div>
 
-    <div class="sec-head"><h3>بصراحة</h3><span>الوعود</span></div>
-    <div class="card flat tip"><div class="tb">
-      <b>التطبيق ده إيه:</b> تمارين وحركات لعضلات الوش والرقبة، بمؤقت وتتبع. الهدف عادة يومية للاسترخاء والإحساس بالعضلة.
-      <br><br><b>وإيه اللي مش بيدّعيه:</b> مش بيدّعي إنه بيوازن الوش، أو بيشد الجلد، أو بيغيّر شكل الفك أو العين. مراجعة منهجية اتنشرت 2025 (١٢ دراسة، ٣٢١ ست) لقت تحسّنات محدودة في مناطق معينة، وقالت إن الدليل لسه مش كفاية ومفيش دراسات على رجالة.
-      <br><br>اللي بيفرق بجد مع الوقت: النوم، المية، واقي الشمس، ووضعية الرقبة.
-    </div></div>
 
-    <div class="sec-head"><h3>السلامة</h3><span>مهم</span></div>
-    <div class="note">${I.warn}<div>${SAFETY}</div></div>
 
     <div class="sec-head"><h3>البيانات</h3><span>على تليفونك بس</span></div>
     <div class="card flat">
@@ -1997,7 +1983,6 @@ function sheetHTML(id) {
       <div class="block"><h4>${I.target} الهدف</h4><div style="font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7">${e.goal}</div></div>
       <div class="block"><h4>${I.list} الخطوات</h4><ol class="steps">${e.steps.map(s => `<li>${s}</li>`).join("")}</ol></div>
       <div class="block"><h4>${I.warn} أخطاء شائعة</h4><ul class="mist">${e.mistakes.map(m => `<li>${m}</li>`).join("")}</ul></div>
-      ${e.note ? `<div class="note" style="margin-bottom:14px">${I.warn}<div>${e.note}</div></div>` : ""}
       <div style="display:flex;gap:8px">
         <button class="btn primary" data-act="start-one" data-id="${id}">${I.play}<span>ابدأ التمرين</span></button>
       </div>
