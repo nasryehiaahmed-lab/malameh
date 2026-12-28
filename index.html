@@ -582,8 +582,115 @@ const AREAS = {
   sym:  { name: "تناسق الوش",  short: "تناسق", desc: "حركات لعضلات النصين — تمرين وإحساس بالعضلة" },
   jaw:  { name: "الجو لاين",   short: "جو لاين", desc: "حركة الفك والرقبة ووضعية الراس" },
   eye:  { name: "منطقة العين", short: "العين", desc: "حركة الجفن والصدغ ومنطقة تحت العين" },
-  voice:{ name: "الصوت", short: "الصوت", desc: "تنفّس ورنين وتحكم في النغمة — للكلام مش لتغيير الصوت" }
+  voice:{ name: "الصوت", short: "الصوت", desc: "تنفّس ورنين وتحكم في النغمة — للكلام مش لتغيير الصوت" },
+  private:{ name: "خاص", short: "خاص", desc: "سكشن مقفول — متابعة شخصية" }
 };
+
+/* ================= العناية بالشعر ================= */
+const HAIR_PRODUCTS = [
+  ["hairplus", "Hair Plus Back"],
+  ["dermapen", "ديرما بن"]
+];
+
+/* ================= السكشن الخاص (مقفول) ================= */
+const PRIV_SAFETY = "توقّف فورًا لو حسّيت بألم، كدمة، تغيّر في الشكل، أو صعوبة في الانتصاب. مينفعش تتمرن على جسم متورم أو مجروح. ولو الألم مستمر أو عندك قلق، روح لدكتور مسالك.";
+const PRIV_STRETCH_NOTE = "دي أكتر الحركات اللي بيتقال عليها إنها مرتبطة بإصابات — التوقف عند أي ألم مش اختياري، وممنوع الـjelqing أو أي عصر قوي أو أدوات أو أوزان.";
+const PRIV_HONESTY = "مفيش دليل طبي قوي إن تمارين الشد بتكبّر. الخطر الحقيقي هو الإصابة مش الفايدة. التطبيق ده متابعة شخصية بحدود — مش بديل عن دكتور، ومفيش فيه أي وعد بحجم أو نتيجة.";
+
+const PRIV = [
+{
+  id: "priv-kegel", area: "private",
+  name: "تمرين كيجل الأساسي", en: "Kegel basics",
+  goal: "تقوية عضلة قاع الحوض — دي الحاجة اللي عندها دليل حقيقي على فايدة.",
+  seconds: 60, reps: "١٠ مرات × ٣ مجموعات", level: "سهل",
+  steps: [
+    "اعرف العضلة: هي اللي بتوقف البول في نص الطريق. جرّبها مرة واحدة بس عشان تعرفها — متعملهاش كتمرين وانت بتتبول.",
+    "فضّي المثانة الأول قبل ما تبدأ.",
+    "اقبض العضلة ٣–٥ ثواني، وانت بتنفّس عادي.",
+    "سيبها ترتخي بالكامل ٥ ثواني — الراحة جزء من التمرين.",
+    "كرر ١٠ مرات، واعملها ٣ مرات في اليوم."
+  ],
+  mistakes: ["حبس النفس", "شد البطن أو المؤخرة أو الفخدين", "الإفراط: أكتر من ٣ مجموعات في اليوم مش أحسن"],
+  note: "لو حسّيت بوجع في الحوض أو صعوبة في التبول، وقّف.",
+  art: { priv: "kegel" }
+},
+{
+  id: "priv-kegel-endurance", area: "private",
+  name: "تمرين التحمل", en: "Kegel endurance",
+  goal: "إنك تقدر تحافظ على القبضة مدة أطول — بعد ما الأساسي يبقى سهل.",
+  seconds: 75, reps: "٥ مرات", level: "متوسط",
+  steps: [
+    "ابدأ بالتمرين الأساسي الأول لحد ما يبقى سهل عليك.",
+    "اقبض العضلة ٥ ثواني، وكل أسبوع زوّد ثانية لو مرتاح.",
+    "سيبها ترتخي ١٠ ثواني كاملة بين كل مرة.",
+    "٥ مرات في اليوم كفاية."
+  ],
+  mistakes: ["الزيادة السريعة", "القبض لحد ما تحس بتعب أو شد"],
+  note: "لو لاحظت إنك بتقبض عضلات تانية معاها، ارجع للتمرين الأساسي.",
+  art: { priv: "endurance" }
+},
+{
+  id: "priv-stretch-up", area: "private",
+  name: "شدّ لفوق", en: "Stretch up",
+  goal: "شد خفيف لاتجاه واحد — مرة واحدة في اليوم بالكتير.",
+  seconds: 45, reps: "٢٠ ثانية × ٢", level: "متوسط",
+  steps: [
+    "اغسل إيديك وابدأ وانت مرتاح.",
+    "امسك براحة من غير عصر، وشدّ لفوق بلطف لحد ما تحس بشد خفيف بس.",
+    "استنى ١٥–٢٠ ثانية، وانت بتنفّس عادي.",
+    "سيب وارتاح دقيقة، وكرر مرة تانية. ممنوع شد قوي."
+  ],
+  mistakes: ["العصر بقوة", "الشد لحد الألم", "تكرار الجلسة أكتر من مرة في اليوم"],
+  note: "أي ألم أو كدمة = توقف فورًا.",
+  art: { priv: "up" }
+},
+{
+  id: "priv-stretch-down", area: "private",
+  name: "شدّ لتحت", en: "Stretch down",
+  goal: "نفس الشد الخفيف لكن لتحت — بالراحة وبأقل قوة.",
+  seconds: 45, reps: "٢٠ ثانية × ٢", level: "متوسط",
+  steps: [
+    "امسك براحة من غير عصر.",
+    "شدّ لتحت بلطف — شد خفيف مش ألم.",
+    "١٥–٢٠ ثانية، وبعدين سيب وارتاح دقيقة.",
+    "كرر مرة تانية بالكتير."
+  ],
+  mistakes: ["الشد السريع", "العصر", "الإكثار من التكرار"],
+  note: "لو حسّيت بشد في الجلد أو ألم، خفّف أو وقّف.",
+  art: { priv: "down" }
+},
+{
+  id: "priv-stretch-side", area: "private",
+  name: "شدّ للجوانب", en: "Stretch to the sides",
+  goal: "حركة خفيفة للجنب — بدون لف أو عصر.",
+  seconds: 45, reps: "٢٠ ثانية × ٢", level: "متوسط",
+  steps: [
+    "امسك براحة، وشدّ للجنب بلطف.",
+    "٢٠ ثانية، وبعدين للجنب التاني.",
+    "سيب وارتاح دقيقة بين الاتجاهين.",
+    "مرة واحدة في اليوم بالكتير."
+  ],
+  mistakes: ["اللف بقوة", "العصر", "الشد لحد الألم"],
+  note: "",
+  art: { priv: "side" }
+},
+{
+  id: "priv-milking", area: "private",
+  name: "Milking خفيف جدًا", en: "Very light milking",
+  goal: "حركة تمرير خفيفة جدًا — من غير أي عصر. لو فيها عصر تبقى ممنوعة.",
+  seconds: 40, reps: "١٠ مرات خفيفة", level: "متوسط",
+  steps: [
+    "استخدم إيد مرتخية تمامًا، من غير أي قبض.",
+    "مرّر براحة من القاعدة للراس — لمسة خفيفة، مش عصر.",
+    "١٠ مرات بالكتير، وبعدين وقّف.",
+    "مرة واحدة في اليوم بالكتير."
+  ],
+  mistakes: ["أي عصر أو ضغط", "السرعة", "الزيادة عن ١٠ مرات"],
+  note: "لو حسّيت بأي ألم أو كدمة، وقّف فورًا.",
+  art: { priv: "milk" }
+}
+
+];
 
 /* ================= Exercises =================
    seconds = مدة الشغل الفعلية
@@ -1241,6 +1348,292 @@ function faceSVG(art) {
 </svg>`;
 }
 
+/* ============ v10: العناية بالشعر + السكشن الخاص ============ */
+
+/* ---------- IndexedDB (الصور على الجهاز بس) ---------- */
+let _idb = null;
+function idb() {
+  return new Promise((res, rej) => {
+    if (_idb) return res(_idb);
+    const r = indexedDB.open("malameh", 1);
+    r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains("photos")) db.createObjectStore("photos"); };
+    r.onsuccess = () => { _idb = r.result; res(_idb); };
+    r.onerror = () => rej(r.error);
+  });
+}
+function phPut(id, data) { return idb().then(db => new Promise((res, rej) => { const tx = db.transaction("photos", "readwrite"); tx.objectStore("photos").put(data, id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); })); }
+function phGet(id) { return idb().then(db => new Promise((res, rej) => { const q = db.transaction("photos").objectStore("photos").get(id); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); }
+function phDel(id) { return idb().then(db => new Promise(res => { const tx = db.transaction("photos", "readwrite"); tx.objectStore("photos").delete(id); tx.oncomplete = () => res(true); })); }
+
+/* ---------- password hashing ---------- */
+function hashPw(salt, pw) {
+  const s = salt + ":" + pw;
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(buf =>
+      [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join(""));
+  }
+  let h1 = 0x811c9dc5 >>> 0, h2 = 0x01000193 >>> 0;
+  for (let i = 0; i < s.length; i++) { h1 = ((h1 ^ s.charCodeAt(i)) * 16777619) >>> 0; h2 = (((h2 << 5) - h2) + s.charCodeAt(i)) >>> 0; }
+  return Promise.resolve("f" + h1.toString(16) + h2.toString(16));
+}
+function rnd() { return Math.random().toString(36).slice(2, 10); }
+
+/* ---------- العناية بالشعر ---------- */
+let HAIR_FORM = { product: "hairplus", photo: null, note: "" };
+
+function hairLog() { return (S.hair && Array.isArray(S.hair.log)) ? S.hair.log : []; }
+function dayStart(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function sinceDays(n) { return Date.now() - n * 864e5; }
+
+function hairStats() {
+  const log = hairLog().slice().sort((a, b) => b.ts - a.ts);
+  const week = log.filter(e => e.ts >= sinceDays(7)).length;
+  const month = log.filter(e => e.ts >= sinceDays(30));
+  const byP = {};
+  month.forEach(e => { byP[e.product] = (byP[e.product] || 0) + 1; });
+  const last = log[0] || null;
+  return { log, week, month, byP, last };
+}
+
+function hairView() {
+  const st = hairStats();
+  const fmt = ts => { const d = new Date(ts); const p = n => String(n).padStart(2, "0"); return d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate()) + " · " + p(d.getHours()) + ":" + p(d.getMinutes()); };
+  const nameOf = id => (HAIR_PRODUCTS.find(p => p[0] === id) || ["", id])[1];
+  const days = st.last ? Math.floor((Date.now() - dayStart(st.last.ts)) / 864e5) : -1;
+  const lastTxt = st.last ? (days === 0 ? "النهارده" : "من " + days + " يوم") : "لسه مفيش تسجيل";
+
+  const rows = st.log.slice(0, 20).map(e => `<div class="ex-row" style="align-items:flex-start">
+      <div class="thumb" style="width:56px;height:56px;border-radius:14px;overflow:hidden;flex:0 0 56px">${e.photo ? `<img data-phid="${e.photo}" alt="" style="width:100%;height:100%;object-fit:cover">` : ""}</div>
+      <div class="info"><b>${nameOf(e.product)}</b>
+        <small style="display:block;margin-top:2px">${fmt(e.ts)}</small>
+        ${e.note ? `<small style="display:block;margin-top:4px;opacity:.85">${e.note}</small>` : ""}
+      </div>
+      <div class="go" data-hair-del="${e.id}" style="cursor:pointer">${I.x}</div>
+    </div>`).join("");
+
+  const monthPhotos = st.month.filter(e => e.photo).slice(0, 8);
+  const photoStrip = monthPhotos.length
+    ? `<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">${monthPhotos.map(e => `<div style="flex:0 0 auto;text-align:center">
+         <img data-phid="${e.photo}" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:14px;border:1px solid var(--line)">
+         <div style="font-size:10px;color:var(--muted);margin-top:4px">${fmt(e.ts).split(" · ")[0]}</div></div>`).join("")}</div>`
+    : `<div style="font-size:12.5px;color:var(--muted);font-weight:600">لسه مفيش صور في آخر ٣٠ يوم — ضيف صورة مع أول جلسة.</div>`;
+
+  return `<div class="view">
+    <div class="card hero">
+      <h2>العناية بالشعر</h2>
+      <p>سجل استخدامك — كل حاجة على تليفونك بس</p>
+      <div class="meta">
+        <span class="chip accent">${st.week} في آخر ٧ أيام</span>
+        <span class="chip">${st.month.length} في ٣٠ يوم</span>
+        <span class="chip">آخر مرة: ${lastTxt}</span>
+      </div>
+    </div>
+
+    <div class="sec-head"><h3>سجّل جلسة</h3><span>المنتج + ملاحظة</span></div>
+    <div class="card flat">
+      <div class="modes" style="margin-bottom:10px">
+        ${HAIR_PRODUCTS.map(([id, nm]) => `<button class="${HAIR_FORM.product === id ? "on" : ""}" data-hair-pick="${id}">${nm}</button>`).join("")}
+      </div>
+      <input id="hairNote" placeholder="ملاحظة قصيرة (اختياري)" value="${HAIR_FORM.note || ""}"
+        style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);border-radius:14px;padding:12px;font-family:inherit;font-size:13px;margin-bottom:10px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="btn" style="flex:1;cursor:pointer"><span>${HAIR_FORM.photo ? "صورة اتاختارت ✓" : "ضيف صورة"}</span>
+          <input id="hairPhoto" type="file" accept="image/*" style="display:none">
+        </label>
+        <button class="btn primary" style="flex:1" data-hair-save="1"><span>سجّل</span></button>
+      </div>
+      ${HAIR_FORM.photo ? `<img src="${HAIR_FORM.photo}" alt="" style="width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin-top:10px">` : ""}
+    </div>
+
+    <div class="sec-head"><h3>آخر ٣٠ يوم</h3><span>صور للمقارنة</span></div>
+    <div class="card flat">${photoStrip}
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.7">
+        ${HAIR_PRODUCTS.map(([id, nm]) => `${nm}: ${st.byP[id] || 0} مرة`).join(" · ")}
+      </div>
+    </div>
+
+    <div class="sec-head"><h3>السجل</h3><span>${st.log.length} جلسة</span></div>
+    ${rows || `<div class="card flat" style="font-size:12.5px;color:var(--muted);font-weight:600">مفيش جلسات مسجلة لحد الآن.</div>`}
+    <div class="spacer"></div>
+  </div>`;
+}
+
+function hydratePhotos(root) {
+  (root || document).querySelectorAll("img[data-phid]").forEach(img => {
+    const id = img.dataset.phid;
+    if (img.dataset.done) return;
+    img.dataset.done = "1";
+    phGet(id).then(d => { if (d) img.src = d; }).catch(() => {});
+  });
+}
+
+function downscale(file, max) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", 0.72));
+      };
+      im.onerror = rej;
+      im.src = fr.result;
+    };
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- السكشن الخاص ---------- */
+let PRIV_OK = false;
+function privSet() { return !!(S.priv && S.priv.pw); }
+
+function lockView() {
+  const first = !privSet();
+  return `<div class="view">
+    <div class="card hero" style="text-align:center">
+      <div style="font-size:34px;margin-bottom:6px">🔒</div>
+      <h2>السكشن الخاص</h2>
+      <p>${first ? "ظبط كلمة سر الأول — بتتخزن على تليفونك بس ومفيش استرجاع" : "اكتب كلمة السر عشان تفتح"}</p>
+    </div>
+    <div class="card flat">
+      <input id="pw1" type="password" placeholder="${first ? "كلمة السر (٤ حروف على الأقل)" : "كلمة السر"}"
+        style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);border-radius:14px;padding:14px;font-family:inherit;font-size:15px;margin-bottom:10px">
+      ${first ? `<input id="pw2" type="password" placeholder="أكد كلمة السر" style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);border-radius:14px;padding:14px;font-family:inherit;font-size:15px;margin-bottom:10px">` : ""}
+      <div id="pwErr" style="color:#ff8a7a;font-size:12.5px;font-weight:700;margin-bottom:8px;display:none"></div>
+      <button class="btn primary" style="width:100%" data-lock-go="1"><span>${first ? "احفظ وافتح" : "افتح"}</span></button>
+    </div>
+    <div class="note" style="margin-top:14px">${I.warn}<div>كلمة السر محفوظة على الجهاز مش في الكود. لو نسيتها، فيه «إعادة ضبط القفل» في الإعدادات.</div></div>
+    <div class="spacer"></div>
+  </div>`;
+}
+
+function privateView() {
+  const done = S.done[TODAY()] || {};
+  const row = e => `<div class="ex-row" data-go="ex" data-id="${e.id}">
+    <div class="thumb">${privSVG(e.art.priv)}</div>
+    <div class="info"><b>${e.name}</b>
+      <small><em>${I.clock}${durShort(e.seconds)}</em><em>${I.repeat}${e.reps}</em></small></div>
+    <div class="go">${done[e.id] ? I.check : I.play}</div></div>`;
+
+  return `<div class="view">
+    <div class="card hero">
+      <h2>السكشن الخاص</h2>
+      <p>متابعة شخصية بحدود — مفيش وعود ولا أرقام مستهدفة</p>
+      <div class="meta"><span class="chip accent">${PRIV.length} تمرين</span><span class="chip">مقفول بكلمة سر</span></div>
+      <div style="margin-top:12px"><button class="btn" data-lock-off="1"><span>اقفل السكشن</span></button></div>
+    </div>
+
+    <div class="note">${I.warn}<div>${PRIV_SAFETY}</div></div>
+    <div class="card flat tip" style="margin-top:10px"><div class="tb">${PRIV_HONESTY}</div></div>
+
+    <div class="sec-head"><h3>عضلة الحوض (كيجل)</h3><span>الأساس</span></div>
+    ${PRIV.filter(e => e.id.indexOf("kegel") > -1).map(row).join("")}
+
+    <div class="sec-head"><h3>الشد اليدوي اللطيف</h3><span>مرة في اليوم بالكتير</span></div>
+    <div class="note" style="margin-bottom:10px">${I.warn}<div>${PRIV_STRETCH_NOTE}</div></div>
+    ${PRIV.filter(e => e.id.indexOf("stretch") > -1 || e.id.indexOf("milking") > -1).map(row).join("")}
+    <div class="spacer"></div>
+  </div>`;
+}
+
+/* ---------- رسم كرتوني بسيط (مفيش صور حقيقية) ---------- */
+function privSVG(kind) {
+  const A = "var(--accent)";
+  const base = `<ellipse cx="120" cy="196" rx="54" ry="16" fill="${A}" opacity=".12"/>`;
+  let inner = "";
+  if (kind === "kegel" || kind === "endurance") {
+    inner = `<ellipse cx="120" cy="120" rx="46" ry="34" fill="none" stroke="${A}" stroke-width="2.4" opacity=".75"/>
+      <ellipse cx="120" cy="120" rx="20" ry="14" fill="${A}" opacity="${kind === "endurance" ? ".5" : ".3"}"/>
+      <path d="M120,86 v-14 M120,154 v14" stroke="${A}" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+      <path d="M104,100 q16,-10 32,0" fill="none" stroke="${A}" stroke-width="2" opacity=".5"/>`;
+  } else if (kind === "up") {
+    inner = `<path d="M120,170 q-10,-30 0,-64" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120,106 l-9,12 M120,106 l9,12" stroke="${A}" stroke-width="3" stroke-linecap="round"/>`;
+  } else if (kind === "down") {
+    inner = `<path d="M120,86 q-10,30 0,64" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120,150 l-9,-12 M120,150 l9,-12" stroke="${A}" stroke-width="3" stroke-linecap="round"/>`;
+  } else if (kind === "side") {
+    inner = `<path d="M120,128 q-34,6 -52,0" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M68,128 l12,-8 M68,128 l12,8" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120,128 q34,6 52,0" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M172,128 l-12,-8 M172,128 l-12,8" stroke="${A}" stroke-width="3" stroke-linecap="round"/>`;
+  } else {
+    inner = `<path d="M92,150 q28,-46 56,0" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120,150 v-34" stroke="${A}" stroke-width="2.2" stroke-dasharray="5 5" opacity=".8"/>
+      <circle cx="120" cy="112" r="6" fill="${A}" opacity=".7"/>`;
+  }
+  return `<svg viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg" role="img" class="face-svg">${base}${inner}</svg>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", ev => {
+  const pick = ev.target.closest("[data-hair-pick]");
+  if (pick) { HAIR_FORM.product = pick.dataset.hairPick; render(); return; }
+
+  const del = ev.target.closest("[data-hair-del]");
+  if (del) {
+    const id = del.dataset.hairDel;
+    const e = hairLog().find(x => x.id === id);
+    if (e && e.photo) phDel(e.photo);
+    S.hair.log = hairLog().filter(x => x.id !== id); save(); render(); return;
+  }
+
+  if (ev.target.closest("[data-hair-save]")) {
+    const note = ($("#hairNote") || {}).value || "";
+    const id = Date.now().toString(36);
+    const entry = { id, ts: Date.now(), product: HAIR_FORM.product, note: note.trim(), photo: HAIR_FORM.photo ? id : null };
+    if (!S.hair) S.hair = { log: [] };
+    S.hair.log = [entry].concat(hairLog());
+    const photo = HAIR_FORM.photo;
+    const after = () => { HAIR_FORM.photo = null; HAIR_FORM.note = ""; save(); render(); };
+    if (photo) phPut(id, photo).then(after).catch(after); else after();
+    return;
+  }
+
+  if (ev.target.closest("[data-lock-go]")) {
+    const p1 = ($("#pw1") || {}).value || "";
+    const p2 = ($("#pw2") || {}).value || "";
+    const err = $("#pwErr");
+    const fail = m => { if (err) { err.textContent = m; err.style.display = "block"; } };
+    if (!privSet()) {
+      if (p1.length < 4) return fail("كلمة السر ٤ حروف على الأقل");
+      if (p1 !== p2) return fail("الكلمتين مش زي بعض");
+      const salt = rnd();
+      hashPw(salt, p1).then(h => { S.priv = { pw: h, salt }; save(); PRIV_OK = true; view = { name: "priv" }; render(); window.scrollTo(0, 0); });
+      return;
+    }
+    hashPw(S.priv.salt || "", p1).then(h => {
+      if (h === S.priv.pw) { PRIV_OK = true; view = { name: "priv" }; render(); window.scrollTo(0, 0); }
+      else fail("كلمة السر غلط");
+    });
+    return;
+  }
+
+  if (ev.target.closest("[data-priv-reset]")) {
+    if (!confirm("إعادة ضبط قفل السكشن الخاص؟ هتحتاج تظبط كلمة سر جديدة.")) return;
+    S.priv = null; save(); PRIV_OK = false; view = { name: "lock" }; render(); window.scrollTo(0, 0); return;
+  }
+
+  if (ev.target.closest("[data-lock-off]")) { PRIV_OK = false; view = { name: "lock" }; render(); window.scrollTo(0, 0); return; }
+
+  if (ev.target.closest('[data-go="hair"]')) { view = { name: "hair" }; render(); window.scrollTo(0, 0); return; }
+  if (ev.target.closest('[data-go="priv"]')) { view = { name: PRIV_OK ? "priv" : "lock" }; render(); window.scrollTo(0, 0); return; }
+});
+
+document.addEventListener("change", ev => {
+  if (ev.target && ev.target.id === "hairPhoto" && ev.target.files && ev.target.files[0]) {
+    downscale(ev.target.files[0], 900).then(data => { HAIR_FORM.photo = data; render(); }).catch(() => {});
+  }
+});
+
+document.addEventListener("input", ev => {
+  if (ev.target && ev.target.id === "hairNote") HAIR_FORM.note = ev.target.value;
+});
+
 /* ============ state ============ */
 const KEY = "malameh.v2";
 const THEMES = [["forest","غابة","#16261d","#d9e7c6"],["night","ليل","#0f1a2c","#cfe0f5"],["sand","رمل","#251c14","#efdcb9"],["bloom","زهر","#1f1720","#efd7e7"],["black","أسود","#0a0a0a","#ededed"],["qalam","قلم الحسابات","#1e0b13","#dcb56d"],["daftar","دفتر","#221d15","#e6d3a8"],["bahr","بحر","#0a2136","#8ecbff"],["nujum","ليل نجوم","#06070d","#dfe6ff"],["matte","مات","#161616","#d8d8d8"]];
@@ -1255,7 +1648,9 @@ function load() {
     mode: s.mode || "dark",
     done: s.done || {},
     sessions: Array.isArray(s.sessions) ? s.sessions : [],
-    seenSafety: !!s.seenSafety
+    seenSafety: !!s.seenSafety,
+    hair: s.hair || { log: [] },
+    priv: s.priv || null
   };
 }
 let S = load();
@@ -1267,7 +1662,7 @@ function dkey(d = new Date()) {
 }
 function shiftDays(n) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
 const TODAY = () => dkey();
-const byId = id => EX.find(e => e.id === id);
+const byId = id => EX.find(e => e.id === id) || (typeof PRIV !== "undefined" ? PRIV.find(e => e.id === id) : null);
 function dur(sec) { return sec < 60 ? sec + " ثانية" : (Math.round(sec / 6) / 10) + " دقيقة"; }
 function durShort(sec) { return sec < 60 ? sec + " ث" : (Math.round(sec / 6) / 10) + " د"; }
 
@@ -1364,6 +1759,15 @@ function homeView() {
 
     <div class="sec-head"><h3>المناطق</h3><span>${EX.length} تمرين</span></div>
     <div class="areas">${areaCards}</div>
+
+    <div class="sec-head"><h3>متابعة</h3><span>على جهازك بس</span></div>
+    <div class="area-card" data-go="hair">
+      <div class="ico" style="display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 6c6 7 10 12 10 17a10 10 0 1 1-20 0c0-5 4-10 10-17z" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 24a5 5 0 0 0 10 0" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".6"/></svg>
+      </div>
+      <div class="txt"><b>العناية بالشعر</b><small>Hair Plus و الديرما بن — تسجيل وعدّاد وصور</small></div>
+      <div class="arw">${I.arrow}</div>
+    </div>
 
     <div class="sec-head"><h3>نصيحة النهارده</h3><span>بصراحة</span></div>
     <div class="card flat tip">
@@ -1499,7 +1903,13 @@ function settingsView() {
       <div class="set-row" data-act="reset" style="cursor:pointer"><div class="si">${I.x}</div><div class="st"><b>مسح التقدم</b><small>هيمسح الجلسات والـstreak</small></div></div>
     </div>
 
-    <div class="sec-head"><h3>عن التطبيق</h3><span>v3</span></div>
+    <div class="sec-head"><h3>السكشن الخاص</h3><span>مقفول</span></div>
+    <div class="card flat">
+      <div class="set-row" data-go="priv" style="cursor:pointer"><div class="si">${I.target}</div><div class="st"><b>افتح السكشن الخاص</b><small>محتاج كلمة السر</small></div></div>
+      <div class="set-row" data-priv-reset="1" style="cursor:pointer"><div class="si">${I.x}</div><div class="st"><b>إعادة ضبط القفل</b><small>لو نسيت كلمة السر — هتظبط واحدة جديدة</small></div></div>
+    </div>
+
+    <div class="sec-head"><h3>عن التطبيق</h3><span>v10</span></div>
     <div class="card flat tip"><div class="tb">
       <b>Malameh</b> — تمارين الوش اليومية. الشخصية في الرسومات مرسومة على شكل صاحب التطبيق، والحركة في كل تمرين بتوضح الاتجاه.
       <br><br>الرسومات توضيحية مش صور. لو عندك إصابة أو مشكلة في مفصل الفك، استشر دكتور الأول.
@@ -1686,8 +2096,7 @@ function endPlayer(allDone) {
   clearInterval(TICK); TICK = null;
   const el = $("#player");
   if (P && P.completed.length) {
-    S.sessions.push({ d: TODAY(), ts: Date.now(), sec: Math.round(P.worked), area: P.area || "base", ids: P.completed.slice() });
-    save();
+    if (P.area !== "private") { S.sessions.push({ d: TODAY(), ts: Date.now(), sec: Math.round(P.worked), area: P.area || "base", ids: P.completed.slice() }); save(); }
   }
   const completed = P ? P.completed.length : 0;
   const mins = P ? Math.max(1, Math.round(P.worked / 60)) : 0;
@@ -1758,7 +2167,11 @@ function render() {
   else if (view.name === "list") app.innerHTML = listView();
   else if (view.name === "progress") app.innerHTML = progressView();
   else if (view.name === "settings") app.innerHTML = settingsView();
+  else if (view.name === "hair") app.innerHTML = hairView();
+  else if (view.name === "lock") app.innerHTML = lockView();
+  else if (view.name === "priv") app.innerHTML = PRIV_OK ? privateView() : lockView();
   renderNav();
+  if (typeof hydratePhotos === "function") hydratePhotos();
   const sn = $("#streakNum");
   if (sn) sn.textContent = streak();
   const old = $("#sheet"); if (old) old.remove();
