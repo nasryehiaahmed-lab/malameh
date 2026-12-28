@@ -583,7 +583,25 @@ const AREAS = {
   jaw:  { name: "الجو لاين",   short: "جو لاين", desc: "حركة الفك والرقبة ووضعية الراس" },
   eye:  { name: "منطقة العين", short: "العين", desc: "حركة الجفن والصدغ ومنطقة تحت العين" },
   voice:{ name: "الصوت", short: "الصوت", desc: "تنفّس ورنين وتحكم في النغمة — للكلام مش لتغيير الصوت" },
-  private:{ name: "خاص", short: "خاص", desc: "سكشن مقفول — متابعة شخصية" }
+  private:{ name: "خاص", short: "خاص", desc: "سكشن مقفول — متابعة شخصية" },
+  hair: { name: "العناية بالشعر", short: "الشعر", desc: "تسجيل جلسات Hair Plus والديرما بن" }
+};
+
+/* خطوة الشعر جوه الجلسة اليومية */
+const HAIR_STEP = {
+  id: "hair-check", area: "hair",
+  name: "العناية بالشعر", en: "Hair care",
+  goal: "تسجيل جلسة النهارده — الملاحظات والصور بتتخزن على جهازك بس.",
+  seconds: 20, reps: "مرة في اليوم", level: "سهل",
+  steps: [
+    "افتح كارت العناية بالشعر.",
+    "اختار المنتج: Hair Plus Back أو ديرما بن.",
+    "اكتب ملاحظة قصيرة، وضيف صورة لو حابب.",
+    "سجّل وارجع كمّل الجلسة."
+  ],
+  mistakes: [],
+  note: "",
+  art: { hair: true }
 };
 
 /* ================= العناية بالشعر ================= */
@@ -1215,6 +1233,7 @@ function artFor(e, strip) {
   const a = Object.assign({}, e.art);
   if (strip) { a.zones = []; a.hands = []; a.arrows = []; }
   a.voice = e.area === "voice";
+  a.hairArt = e.area === "hair";
   a.vkind = (e.art && e.art.vkind) || null;
   a.mv = MOTIONS[MOTION_BY_ID[e.id] || ""] || null;
   a.mvOn = !strip;
@@ -1302,6 +1321,7 @@ function voiceSVG(art) {
 
 function faceSVG(art) {
   art = art || {};
+  if (art.hairArt) return hairSVG();
   if (art.voice) return voiceSVG(art);
   const mv = art.mvOn ? (art.mv || null) : null;
   const tilt = art.tilt || 0;
@@ -1541,6 +1561,15 @@ function privateView() {
 }
 
 /* ---------- رسم كرتوني بسيط (مفيش صور حقيقية) ---------- */
+function hairSVG() {
+  const A = "var(--accent)";
+  return `<svg viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg" role="img" class="face-svg">
+    <path d="M120,60 c34,40 56,68 56,96 a56,56 0 1 1 -112,0 c0,-28 22,-56 56,-96z" fill="none" stroke="${A}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M92,168 a28,28 0 0 0 56,0" fill="none" stroke="${A}" stroke-width="3.4" opacity=".6"/>
+    <circle cx="103" cy="140" r="5" fill="${A}" opacity=".5"/><circle cx="137" cy="140" r="5" fill="${A}" opacity=".5"/>
+  </svg>`;
+}
+
 function privSVG(kind) {
   const A = "var(--accent)";
   const base = `<ellipse cx="120" cy="196" rx="54" ry="16" fill="${A}" opacity=".12"/>`;
@@ -1624,6 +1653,13 @@ document.addEventListener("click", ev => {
   if (ev.target.closest('[data-go="priv"]')) { view = { name: PRIV_OK ? "priv" : "lock" }; render(); window.scrollTo(0, 0); return; }
 });
 
+document.addEventListener("click", ev => {
+  if (ev.target.closest('[data-act="open-hair"]')) {
+    if (typeof closePlayer === "function") closePlayer();
+    view = { name: "hair" }; render(); window.scrollTo(0, 0);
+  }
+});
+
 document.addEventListener("change", ev => {
   if (ev.target && ev.target.id === "hairPhoto" && ev.target.files && ev.target.files[0]) {
     downscale(ev.target.files[0], 900).then(data => { HAIR_FORM.photo = data; render(); }).catch(() => {});
@@ -1662,13 +1698,18 @@ function dkey(d = new Date()) {
 }
 function shiftDays(n) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
 const TODAY = () => dkey();
-const byId = id => EX.find(e => e.id === id) || (typeof PRIV !== "undefined" ? PRIV.find(e => e.id === id) : null);
+const byId = id => EX.find(e => e.id === id) || (typeof PRIV !== "undefined" ? PRIV.find(e => e.id === id) : null) || (id === "hair-check" ? HAIR_STEP : null);
+function routineIds() {
+  const base = ROUTINE.slice();
+  const extra = (typeof PRIV_OK !== "undefined" && PRIV_OK && typeof PRIV !== "undefined") ? PRIV.map(e => e.id) : [];
+  return base.concat(["hair-check"], extra);
+}
 function dur(sec) { return sec < 60 ? sec + " ثانية" : (Math.round(sec / 6) / 10) + " دقيقة"; }
 function durShort(sec) { return sec < 60 ? sec + " ث" : (Math.round(sec / 6) / 10) + " د"; }
 
 function todayDone() {
   const t = S.done[TODAY()] || {};
-  return ROUTINE.filter(id => t[id]).length;
+  return routineIds().filter(id => t[id]).length;
 }
 function streak() {
   let n = 0;
@@ -1723,8 +1764,9 @@ function ring(pct, size) {
 }
 
 function homeView() {
-  const doneN = todayDone(), tot = ROUTINE.length, pct = doneN / tot;
-  const routineMin = Math.ceil(ROUTINE.reduce((a, id) => a + byId(id).seconds, 0) / 60);
+  const RIDS = routineIds();
+  const doneN = todayDone(), tot = RIDS.length, pct = doneN / tot;
+  const routineMin = Math.ceil(RIDS.reduce((a, id) => a + byId(id).seconds, 0) / 60);
   const tip = TIPS[new Date().getDate() % TIPS.length];
   const areaCards = ["sym", "jaw", "eye", "voice", "base"].map(k => {
     const n = EX.filter(e => e.area === k).length;
@@ -1740,8 +1782,8 @@ function homeView() {
     <div class="card hero">
       <div class="row">
         <div style="flex:1;min-width:0">
-          <h2>روتين الوش والصوت</h2>
-          <p>${doneN === tot ? "خلّصت روتين النهارده 👏" : doneN > 0 ? "كمّل اللي فاضل — إنت قربت" : `${routineMin} دقايق: تمارين الوش وبعدها تهدئة الصوت`}</p>
+          <h2>جلسة النهارده</h2>
+          <p>${doneN === tot ? "خلّصت روتين النهارده 👏" : doneN > 0 ? "كمّل اللي فاضل — إنت قربت" : `${routineMin} دقايق: وش + صوت + شعر${(typeof PRIV_OK !== "undefined" && PRIV_OK) ? " + خاص" : ""}`}</p>
           <div class="meta">
             <span class="chip accent">${routineMin} دقايق</span>
             <span class="chip">${tot} تمرين</span>
@@ -1856,6 +1898,23 @@ function progressView() {
       <small>${when} · ${Math.max(1, Math.round(s.sec / 60))} دقيقة</small></div></div>`;
   }).join("") || `<div class="empty">لسه مفيش جلسات. ابدأ روتين النهارده.</div>`;
 
+  // تحليل لكل قسم على حدة
+  const cut = Date.now() - 30 * 864e5;
+  const sec = { face: { m: 0, n: 0 }, voice: { m: 0, n: 0 } };
+  S.sessions.filter(s => s.ts >= cut).forEach(s => {
+    const k = (s.area === "voice") ? "voice" : "face";
+    sec[k].m += s.sec || 0; sec[k].n += 1;
+  });
+  const hairN = (typeof hairLog === "function") ? hairLog().filter(e => e.ts >= cut).length : 0;
+  const privDone = (typeof PRIV !== "undefined" && typeof PRIV_OK !== "undefined" && PRIV_OK)
+    ? PRIV.filter(e => (S.done[TODAY()] || {})[e.id]).length : null;
+  const secRows = [
+    ["الوش", `${Math.round(sec.face.m / 60)} دقيقة`, `${sec.face.n} جلسة`],
+    ["الصوت", `${Math.round(sec.voice.m / 60)} دقيقة`, `${sec.voice.n} جلسة`],
+    ["العناية بالشعر", `${hairN} جلسة`, "آخر ٣٠ يوم"]
+  ].concat(privDone === null ? [] : [["السكشن الخاص", `${privDone}/${PRIV.length}`, "النهارده"]]);
+  const secCard = secRows.map(([nm, a1, a2]) => `<div class="ab"><div class="ab-top"><b>${nm}</b><span>${a1} · ${a2}</span></div></div>`).join("");
+
   return `<div class="view">
     <div class="stats">
       <div class="stat"><span>أيام متتالية</span><b>${st}<i>يوم</i></b></div>
@@ -1867,6 +1926,8 @@ function progressView() {
     <div class="card flat"><div class="heat">${heat}</div></div>
     <div class="sec-head"><h3>الأسبوع</h3><span>دقايق التركين</span></div>
     <div class="card flat"><div class="bars">${bars}</div></div>
+    <div class="sec-head"><h3>تحليل لكل قسم</h3><span>آخر ٣٠ يوم</span></div>
+    <div class="card flat area-bars">${secCard}</div>
     <div class="sec-head"><h3>الوقت لكل منطقة</h3><span>الدقايق</span></div>
     <div class="card flat area-bars">${areaBars}</div>
     <div class="sec-head"><h3>آخر الجلسات</h3><span></span></div>
@@ -1909,7 +1970,7 @@ function settingsView() {
       <div class="set-row" data-priv-reset="1" style="cursor:pointer"><div class="si">${I.x}</div><div class="st"><b>إعادة ضبط القفل</b><small>لو نسيت كلمة السر — هتظبط واحدة جديدة</small></div></div>
     </div>
 
-    <div class="sec-head"><h3>عن التطبيق</h3><span>v10</span></div>
+    <div class="sec-head"><h3>عن التطبيق</h3><span>v11</span></div>
     <div class="card flat tip"><div class="tb">
       <b>Malameh</b> — تمارين الوش اليومية. الشخصية في الرسومات مرسومة على شكل صاحب التطبيق، والحركة في كل تمرين بتوضح الاتجاه.
       <br><br>الرسومات توضيحية مش صور. لو عندك إصابة أو مشكلة في مفصل الفك، استشر دكتور الأول.
@@ -2046,6 +2107,7 @@ function paintPlayer() {
       </div>
       <div class="p-body">
         <div class="p-illus">${faceSVG(artFor(e))}</div>
+        ${e.id === "hair-check" ? `<button class="btn" style="margin-top:12px" data-act="open-hair"><span>افتح كارت الشعر وسجّل</span></button>` : ""}
         <h2>${e.name}</h2>
         <div class="p-reps">${e.reps}</div>
         <div class="big-ring"><svg viewBox="0 0 120 120">
@@ -2197,7 +2259,7 @@ document.addEventListener("click", ev => {
   const a = t.dataset.act;
   if (a === "close-sheet") { view.sheet = null; const s = $("#sheet"); if (s) s.remove(); return; }
   if (a === "start-one") { const id = t.dataset.id; const s = $("#sheet"); if (s) s.remove(); view.sheet = null; startPlayer([id], byId(id).area); return; }
-  if (a === "start-routine") { startPlayer(ROUTINE.slice(), "routine"); return; }
+  if (a === "start-routine") { startPlayer(routineIds(), "routine"); return; }
   if (a === "start-area") { const k = t.dataset.area; startPlayer(EX.filter(e => e.area === k).map(e => e.id), k); return; }
   if (a === "toggle-pause") { togglePause(); return; }
   if (a === "skip") { skipStep(); return; }
@@ -2247,7 +2309,7 @@ document.addEventListener("keydown", e => { if (e.code === "Space" && P) { e.pre
 render();
 if (location.hash.includes("play=area")) setTimeout(() => { const k = (new URLSearchParams(location.hash.slice(1))).get("area") || "jaw"; startPlayer(EX.filter(e => e.area === k).map(e => e.id), k); }, 200);
 if (location.hash.includes("one=")) { const id = (new URLSearchParams(location.hash.slice(1))).get("one"); setTimeout(() => { const e = byId(id); if (e) startPlayer([id], e.area); }, 200); }
-if (location.hash.includes("play=routine")) setTimeout(() => startPlayer(ROUTINE.slice(), "routine"), 200);
+if (location.hash.includes("play=routine")) setTimeout(() => startPlayer(routineIds(), "routine"), 200);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
